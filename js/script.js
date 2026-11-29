@@ -70,7 +70,7 @@ async function seedFirebase() {
 
   // Пользователи: админ + те, что успели завестись в старой локальной версии
   const users = get("vm_users", null) || [
-    { name: "тестер123", email: "admin@vmedia.ru", pass: "vmedia2026", role: "admin" },
+    { name: "admin", email: "admin@vmedia.ru", pass: "admin123", role: "admin" },
   ];
   users.forEach((u) => batch.set(colRef("users").doc(), u));
 
