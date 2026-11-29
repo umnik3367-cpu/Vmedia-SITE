@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ВМЕДИА — студия креативных индустрий</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script>document.documentElement.classList.add('js');</script>
+</head>
+<body>
+
+  <!-- ===== ШАПКА ===== -->
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#top" class="logo">
+        <span class="logo-badge">В</span>
+        <span class="logo-text">ВМЕДИА<small>студия креативных индустрий</small></span>
+      </a>
+      <nav class="topbar-nav">
+        <a href="#services">Услуги</a>
+        <a href="#news">Новости</a>
+        <a href="#vk">ВК-лента</a>
+        <a href="#gallery">Фото</a>
+        <a href="#faq">FAQ</a>
+        <a href="#contact">Контакты</a>
+      </nav>
+      <button class="btn btn-green btn-sm" id="authBtn">Войти</button>
+    </div>
+  </header>
+
+  <a id="top"></a>
+
+  <!-- ===== ВВОДНАЯ СЕКЦИЯ ===== -->
+  <section class="intro">
+    <div class="container intro-inner">
+      <div class="hero-blob b1"></div>
+      <div class="hero-blob b2"></div>
+      <div class="hero-blob b3"></div>
+      <span class="hero-tag">🎨 Кружки и лаборатории для детей 8–18 лет</span>
+      <h1>Учим создавать,<br>а не просто смотреть</h1>
+      <p>
+        В нашей студии дети снимают видео, печатают на 3D-принтерах, работают
+        с нейросетями и делают собственные мультфильмы. Первое занятие — бесплатно.
+      </p>
+      <div class="hero-actions">
+        <a href="#services" class="btn btn-lime">Выбрать занятие</a>
+        <a href="#contact" class="btn btn-ghost">Задать вопрос</a>
+      </div>
+      <div class="hero-facts">
+        <div class="fact"><b>3</b><span>лаборатории</span></div>
+        <div class="fact"><b>5 лет</b><span>опыта</span></div>
+        <div class="fact"><b>8–18</b><span>возраст</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+
+    <!-- ===== УСЛУГИ ===== -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Услуги студии</h2>
+            <p>Выберите направление — запишемся на бесплатное первое занятие</p>
+          </div>
+          <div class="filters">
+            <input type="search" id="serviceSearch" placeholder="🔍 Поиск">
+            <div class="price-filter">
+              <input type="number" id="priceFrom" placeholder="от, ₽" min="0">
+              <input type="number" id="priceTo" placeholder="до, ₽" min="0">
+            </div>
+          </div>
+        </div>
+        <div class="services-grid" id="servicesGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== НОВОСТИ ===== -->
+    <section class="section section-tint" id="news">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Новости студии</h2>
+            <p>Что у нас происходит прямо сейчас</p>
+          </div>
+        </div>
+
+        <!-- Админ-панель -->
+        <div class="admin-panel reveal" id="adminPanel" hidden>
+          <div class="admin-head">
+            <span class="admin-head-icon">🛠</span>
+            <div class="admin-head-text">
+              <h3>Редактор студии</h3>
+              <small>Публикации появляются на сайте сразу</small>
+            </div>
+            <div class="admin-stats">
+              <span class="admin-stat">Услуг: <b id="statServices">0</b></span>
+              <span class="admin-stat">Новостей: <b id="statNews">0</b></span>
+              <span class="admin-stat">Фото: <b id="statPhotos">0</b></span>
+            </div>
+          </div>
+          <div class="admin-grid">
+
+            <details class="admin-block" open>
+              <summary><span class="ab-ico">📰</span> Новая новость</summary>
+              <div class="form-row">
+                <label for="newsText">Текст новости</label>
+                <textarea id="newsText" rows="3" placeholder="Что произошло?"></textarea>
+              </div>
+              <div class="form-row">
+                <label for="newsImg">Фото (необязательно)</label>
+                <input type="file" id="newsImg" accept="image/*">
+              </div>
+              <button class="btn btn-green btn-sm btn-full" id="addNewsBtn">Опубликовать</button>
+            </details>
+
+            <details class="admin-block">
+              <summary><span class="ab-ico">🛒</span> Новая услуга</summary>
+              <div class="form-row">
+                <label for="srvTitle">Название</label>
+                <input type="text" id="srvTitle" placeholder="Например: ИИ-ЛАБ">
+              </div>
+              <div class="form-row">
+                <label for="srvPrice">Цена, ₽/мес</label>
+                <input type="number" id="srvPrice" placeholder="2000" min="0">
+              </div>
+              <div class="form-row">
+                <label for="srvAge">Возраст</label>
+                <input type="text" id="srvAge" placeholder="13-16 лет">
+              </div>
+              <div class="form-row">
+                <label for="srvDesc">Описание</label>
+                <input type="text" id="srvDesc" placeholder="Что изучают на занятиях">
+              </div>
+              <div class="form-row">
+                <label for="srvImg">Фото</label>
+                <input type="file" id="srvImg" accept="image/*">
+              </div>
+              <button class="btn btn-green btn-sm btn-full" id="addServiceBtn">Добавить услугу</button>
+            </details>
+
+            <details class="admin-block">
+              <summary><span class="ab-ico">🖼</span> Фото в галерею</summary>
+              <div class="form-row">
+                <label for="galCaption">Подпись</label>
+                <input type="text" id="galCaption" placeholder="Например: съёмка репортажа">
+              </div>
+              <div class="form-row">
+                <label for="galImg">Файл фото</label>
+                <input type="file" id="galImg" accept="image/*">
+              </div>
+              <button class="btn btn-green btn-sm btn-full" id="addPhotoBtn">Добавить фото</button>
+            </details>
+
+          </div>
+        </div>
+
+        <div class="news-list" id="newsList"></div>
+      </div>
+    </section>
+
+    <!-- ===== ЛЕНТА ВК ===== -->
+    <section class="section section-tint" id="vk">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Мы ВКонтакте</h2>
+            <p>Свежие посты из нашей группы — обновляются автоматически</p>
+          </div>
+        </div>
+        <div class="vk-list reveal" id="vkList"></div>
+        <a class="btn btn-vk reveal" href="https://vk.com/blogsatka" target="_blank" rel="noopener">💬 Открыть нашу группу в ВК</a>
+      </div>
+    </section>
+
+    <!-- ===== ФОТО ===== -->
+    <section class="section" id="gallery">
+      <div class="container">
+        <div class="section-head reveal">
+          <div>
+            <h2>Фотографии</h2>
+            <p>Как проходят наши занятия</p>
+          </div>
+          <span class="muted-note" id="photoCount"></span>
+        </div>
+        <div class="gallery" id="galleryGrid"></div>
+      </div>
+    </section>
+
+    <!-- ===== FAQ ===== -->
+    <section class="section section-tint" id="faq">
+      <div class="container narrow">
+        <div class="section-head center reveal">
+          <div>
+            <h2>Частые вопросы</h2>
+            <p>Нажмите на вопрос, чтобы открыть ответ</p>
+          </div>
+        </div>
+        <div class="faq-list reveal">
+          <details class="faq-item">
+            <summary>Сколько стоят занятия?</summary>
+            <div class="faq-answer">Цены указаны в разделе «Услуги». Первое пробное занятие — бесплатно.</div>
+          </details>
+          <details class="faq-item">
+            <summary>С какого возраста принимаете?</summary>
+            <div class="faq-answer">От 8 до 16 лет. В ИИ-ЛАБ — с 13 лет, в МЕДИА и 3D-ЛАБ — с 8 лет.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Нужен ли свой компьютер?</summary>
+            <div class="faq-answer">Нет. Вся техника есть в студии: камеры, ноутбуки, графические планшеты и 3D-принтеры.</div>
+          </details>
+          <details class="faq-item">
+            <summary>Куда приходит сообщение из формы ниже?</summary>
+            <div class="faq-answer">На почту администратора студии. Также можно написать нам ВКонтакте — кнопка в разделе «Контакты».</div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== КОНТАКТЫ ===== -->
+    <section class="section" id="contact">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <h2>Связаться с нами</h2>
+          <p>Остались вопросы? Напишите — ответим в течение пары дней. Или приходите в гости!</p>
+          <ul class="info-list">
+            <li><span>📍</span> Калинина 53, офис 235, Сатка</li>
+            <li><span>✉️</span> <a href="mailto:you@example.com">you@example.com</a></li>
+            <li><span>💬</span> <a href="https://vk.me/blogsatka" target="_blank" rel="noopener">Мы ВКонтакте</a></li>
+          </ul>
+          <a class="btn btn-vk" href="https://vk.me/blogsatka" target="_blank" rel="noopener">💬 Написать в ВКонтакте</a>
+        </div>
+        <form class="contact-form reveal" id="contactForm" action="https://formspree.io/f/xwloorop" method="POST">
+          <div class="form-row">
+            <label for="cName">Ваше имя</label>
+            <input type="text" id="cName" name="name" placeholder="Как к вам обращаться" required>
+          </div>
+          <div class="form-row">
+            <label for="cEmail">Ваш e-mail</label>
+            <input type="email" id="cEmail" name="_replyto" placeholder="you@example.com" required>
+          </div>
+          <div class="form-row">
+            <label for="cMessage">Сообщение</label>
+            <textarea id="cMessage" name="message" rows="4" placeholder="Напишите ваше сообщение..." required></textarea>
+          </div>
+          <button type="submit" class="btn btn-green btn-full">Отправить сообщение ✉️</button>
+          <p class="form-msg" id="contactMsg"></p>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===== ПОДВАЛ ===== -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">
+        <a href="#top" class="logo"><span class="logo-badge">В</span><span class="logo-text light">ВМЕДИА<small>творчество начинается здесь</small></span></a>
+      </div>
+      <nav class="footer-links">
+        <a href="#services">Услуги</a>
+        <a href="#news">Новости</a>
+        <a href="#gallery">Фото</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+      <p class="footer-copy">© 2025 ВМЕДИА · Сатка</p>
+    </div>
+  </footer>
+
+  <!-- ===== ЛАЙТБОКС ГАЛЕРЕИ ===== -->
+  <div class="lightbox" id="lightbox" hidden>
+    <button class="lb-close" id="lbClose" title="Закрыть">✕</button>
+    <button class="lb-arrow lb-prev" id="lbPrev" title="Предыдущее">‹</button>
+    <img id="lbImg" src="" alt="">
+    <button class="lb-arrow lb-next" id="lbNext" title="Следующее">›</button>
+    <p class="lb-caption" id="lbCaption"></p>
+    <div class="lb-counter" id="lbCounter"></div>
+  </div>
+
+  <!-- ===== ИИ-ПОМОЩНИК ===== -->
+  <button class="ai-launcher" id="aiLauncher" title="В-Медиа Бот — помощник">🤖<span class="ai-dot"></span></button>
+  <div class="ai-panel" id="aiPanel" hidden>
+    <div class="ai-head">
+      <span class="ai-head-ava">🤖</span>
+      <div class="ai-head-text">
+        <b>В-Медиа Бот</b>
+        <small>Помогаю разобраться со студией ✨</small>
+      </div>
+      <button class="ai-close" id="aiClose" title="Закрыть">✕</button>
+    </div>
+    <div class="ai-body" id="aiBody"></div>
+    <div class="ai-chips">
+      <button type="button" data-q="Что есть на сайте?">Что на сайте?</button>
+      <button type="button" data-q="Сколько стоят занятия и какие есть направления?">Цены</button>
+      <button type="button" data-q="Как записаться в студию?">Как записаться?</button>
+      <button type="button" data-q="Помоги написать письмо на почту: хочу записать ребёнка в студию">✉️ Составить письмо</button>
+    </div>
+    <form class="ai-input" id="aiForm">
+      <input type="text" id="aiText" placeholder="Спроси меня о студии…" autocomplete="off">
+      <button type="submit" title="Отправить">➤</button>
+    </form>
+  </div>
+
+  <!-- ===== ПЛАВАЮЩИЕ КНОПКИ СВЯЗИ (правый нижний угол) ===== -->
+  <div class="contact-fab">
+    <a class="cfab cfab-mail" href="mailto:you@example.com" title="Написать на почту">✉️ <span>Почта</span></a>
+    <a class="cfab cfab-vk" href="https://vk.me/blogsatka" target="_blank" rel="noopener" title="Написать ВКонтакте">💬 <span>ВКонтакте</span></a>
+  </div>
+
+  <!-- ===== МОДАЛЬНОЕ ОКНО: ВХОД / РЕГИСТРАЦИЯ ===== -->
+  <div class="modal-overlay" id="authModal" hidden>
+    <div class="modal">
+      <button class="modal-close" id="modalClose">✕</button>
+      <div class="modal-tabs">
+        <button class="modal-tab active" data-tab="login">Вход</button>
+        <button class="modal-tab" data-tab="register">Регистрация</button>
+      </div>
+      <form class="modal-form" id="loginForm">
+        <div class="form-row">
+          <label for="loginName">Логин или e-mail</label>
+          <input type="text" id="loginName" placeholder="admin" required>
+        </div>
+        <div class="form-row">
+          <label for="loginPass">Пароль</label>
+          <input type="password" id="loginPass" placeholder="••••••" required>
+        </div>
+        <button type="submit" class="btn btn-green btn-full">Войти</button>
+        <p class="form-msg" id="loginMsg"></p>
+      </form>
+      <form class="modal-form" id="registerForm" hidden>
+        <div class="form-row">
+          <label for="regName">Имя</label>
+          <input type="text" id="regName" placeholder="Ваше имя" required minlength="2">
+        </div>
+        <div class="form-row">
+          <label for="regEmail">E-mail</label>
+          <input type="email" id="regEmail" placeholder="you@example.com" required>
+        </div>
+        <div class="form-row">
+          <label for="regPass">Пароль</label>
+          <input type="password" id="regPass" placeholder="Минимум 6 символов" required minlength="6">
+        </div>
+        <div class="form-row">
+          <label for="regPass2">Повторите пароль</label>
+          <input type="password" id="regPass2" placeholder="Ещё раз" required>
+        </div>
+        <button type="submit" class="btn btn-green btn-full">Зарегистрироваться</button>
+        <p class="form-msg" id="registerMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Firebase SDK (общая база для всех посетителей) -->
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script src="js/script.js"></script>
+</body>
+</html>
