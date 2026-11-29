@@ -70,7 +70,7 @@ async function seedFirebase() {
 
   // Пользователи: админ + те, что успели завестись в старой локальной версии
   const users = get("vm_users", null) || [
-    { name: "admin", email: "admin@vmedia.ru", pass: "admin123", role: "admin" },
+    { name: "тестер123", email: "admin@vmedia.ru", pass: "vmedia2026", role: "admin" },
   ];
   users.forEach((u) => batch.set(colRef("users").doc(), u));
 
@@ -175,7 +175,7 @@ authModal.addEventListener("click", (e) => {
 });
 
 document.addEventListener("keydown", (e) => {
-  if (e.key === "Escape") closeModal();
+  if (e.key === "Escape") { closeModal(); closeCabinet(); }
 });
 
 function openModal(tab) { authModal.hidden = false; switchTab(tab); }
@@ -254,6 +254,8 @@ function renderAuthState() {
   const topbar = document.querySelector(".topbar-inner");
   const oldChip = document.getElementById("userChip");
   if (oldChip) oldChip.remove();
+  document.getElementById("cabBtn").hidden = !user;
+  if (user && !document.getElementById("cabModal").hidden) openCabinetLive(); // обновляем кабинет под текущего пользователя
 
   if (user) {
     authBtn.textContent = "Выйти";
@@ -277,6 +279,7 @@ function renderAuthState() {
   }
 
   document.getElementById("adminPanel").hidden = !(user && user.role === "admin");
+
   try { renderServices(); } catch (e) { console.error("services:", e); }
   try { renderNews(); }    catch (e) { console.error("news:", e); }
   try { renderGallery(); } catch (e) { console.error("gallery:", e); }
@@ -286,6 +289,130 @@ function renderAuthState() {
     document.getElementById("statPhotos").textContent = state.gallery.length;
   } catch (e) { /* статистика не критична */ }
 }
+
+// ==================== ЛИЧНЫЙ КАБИНЕТ: заметки и фото ====================
+const cabModal = document.getElementById("cabModal");
+const cabBtn = document.getElementById("cabBtn");
+const cabClose = document.getElementById("cabClose");
+const cabNotesEl = document.getElementById("cabNotes");
+const cabPhotosEl = document.getElementById("cabPhotos");
+const cabNoteForm = document.getElementById("cabNoteForm");
+const cabPhotoForm = document.getElementById("cabPhotoForm");
+const cabTabs = cabModal.querySelectorAll(".cab-tab");
+let cabUnsubs = [];
+
+// Коллекции конкретного пользователя: users/{id}/notes и users/{id}/photos
+const userCol = (sub) =>
+  currentUser() ? fdb.collection("users").doc(currentUser().id).collection(sub) : null;
+
+function closeCabinet() {
+  if (cabModal.hidden) return;
+  cabModal.hidden = true;
+  cabUnsubs.forEach((un) => un());
+  cabUnsubs = [];
+}
+
+function openCabinet() {
+  if (!currentUser()) { openModal("login"); return; }
+  cabModal.hidden = false;
+  openCabinetLive();
+}
+
+// Подписки на свои заметки/фото (живое обновление)
+function openCabinetLive() {
+  const user = currentUser();
+  if (!user) { closeCabinet(); return; }
+  cabUnsubs.forEach((un) => un());
+  cabUnsubs = [];
+  document.getElementById("cabName").textContent = user.name;
+
+  const notesCol = userCol("notes");
+  const photosCol = userCol("photos");
+  if (!notesCol) return;
+
+  cabUnsubs.push(notesCol.onSnapshot((snap) => {
+    const notes = snap.docs.map((d) => ({ ...d.data(), id: d.id })).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    cabNotesEl.innerHTML = notes.length ? "" : "<div class='cab-empty'>Заметок пока нет — добавь первую ниже 📝</div>";
+    notes.forEach((n) => {
+      const div = document.createElement("div");
+      div.className = "cab-note";
+      div.innerHTML = `<span class="cab-note-text">${esc(n.text)}</span>` +
+        `<span class="cab-note-date">${formatDate(n.ts)}</span>` +
+        `<button class="cab-del" title="Удалить">✕</button>`;
+      div.querySelector(".cab-del").onclick = () => notesCol.doc(n.id).delete();
+      cabNotesEl.appendChild(div);
+    });
+  }));
+
+  cabUnsubs.push(photosCol.onSnapshot((snap) => {
+    const photos = snap.docs.map((d) => ({ ...d.data(), id: d.id })).sort((a, b) => (b.ts || 0) - (a.ts || 0));
+    cabPhotosEl.innerHTML = photos.length ? "" : "<div class='cab-empty'>Фото пока нет — добавь первое ниже 🖼</div>";
+    photos.forEach((p) => {
+      const div = document.createElement("div");
+      div.className = "cab-photo-card";
+      div.innerHTML = `<img src="${p.img}" alt="">` +
+        (p.caption ? `<div class="cab-photo-cap">${esc(p.caption)}</div>` : "") +
+        `<button class="cab-del" title="Удалить">✕</button>`;
+      div.querySelector(".cab-del").onclick = () => photosCol.doc(p.id).delete();
+      cabPhotosEl.appendChild(div);
+    });
+  }));
+}
+
+cabBtn.addEventListener("click", openCabinet);
+cabClose.addEventListener("click", closeCabinet);
+cabModal.addEventListener("click", (e) => { if (e.target === cabModal) closeCabinet(); });
+
+// Вкладки заметки/фото
+cabTabs.forEach((t) => t.addEventListener("click", () => {
+  cabTabs.forEach((o) => o.classList.toggle("active", o === t));
+  const photos = t.dataset.tab === "photos";
+  cabNotesEl.hidden = photos;
+  cabPhotosEl.hidden = !photos;
+  cabNoteForm.hidden = photos;
+  cabPhotoForm.hidden = !photos;
+}));
+
+// Добавить заметку
+let cabNoteBusy = false;
+cabNoteForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (cabNoteBusy) return;
+  const col = userCol("notes");
+  if (!col) return;
+  const text = document.getElementById("cabNoteText").value.trim();
+  if (!text) return;
+  cabNoteBusy = true;
+  try {
+    await col.add({ text, ts: Date.now() });
+    document.getElementById("cabNoteText").value = "";
+    showToast("Заметка сохранена!");
+  } catch (err) {
+    showToast("Не получилось сохранить заметку", "error");
+  } finally { cabNoteBusy = false; }
+});
+
+// Добавить своё фото
+let cabPhotoBusy = false;
+cabPhotoForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (cabPhotoBusy) return;
+  const col = userCol("photos");
+  if (!col) return;
+  const file = document.getElementById("cabPhotoFile").files[0];
+  if (!file) return;
+  const caption = document.getElementById("cabPhotoCap").value.trim();
+  cabPhotoBusy = true;
+  readFile(file, async (img) => {
+    try {
+      await col.add({ img, caption, ts: Date.now() });
+      cabPhotoForm.reset();
+      showToast("Фото добавлено!");
+    } catch (err) {
+      showToast("Не получилось загрузить фото", "error");
+    } finally { cabPhotoBusy = false; }
+  });
+});
 
 // ==================== УСЛУГИ ====================
 const servicesGrid = document.getElementById("servicesGrid");

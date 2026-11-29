@@ -24,6 +24,7 @@
         <a href="#faq">FAQ</a>
         <a href="#contact">Контакты</a>
       </nav>
+      <button class="btn btn-green btn-sm" id="cabBtn" hidden>📂 Кабинет</button>
       <button class="btn btn-green btn-sm" id="authBtn">Войти</button>
     </div>
   </header>
@@ -226,7 +227,6 @@
           <p>Остались вопросы? Напишите — ответим в течение пары дней. Или приходите в гости!</p>
           <ul class="info-list">
             <li><span>📍</span> Калинина 53, офис 235, Сатка</li>
-            <li><span>✉️</span> <a href="mailto:you@example.com">you@example.com</a></li>
             <li><span>💬</span> <a href="https://vk.me/blogsatka" target="_blank" rel="noopener">Мы ВКонтакте</a></li>
           </ul>
           <a class="btn btn-vk" href="https://vk.me/blogsatka" target="_blank" rel="noopener">💬 Написать в ВКонтакте</a>
@@ -238,7 +238,7 @@
           </div>
           <div class="form-row">
             <label for="cEmail">Ваш e-mail</label>
-            <input type="email" id="cEmail" name="_replyto" placeholder="you@example.com" required>
+            <input type="email" id="cEmail" name="_replyto" placeholder="Введи свой e-mail" required>
           </div>
           <div class="form-row">
             <label for="cMessage">Сообщение</label>
@@ -304,7 +304,6 @@
 
   <!-- ===== ПЛАВАЮЩИЕ КНОПКИ СВЯЗИ (правый нижний угол) ===== -->
   <div class="contact-fab">
-    <a class="cfab cfab-mail" href="mailto:you@example.com" title="Написать на почту">✉️ <span>Почта</span></a>
     <a class="cfab cfab-vk" href="https://vk.me/blogsatka" target="_blank" rel="noopener" title="Написать ВКонтакте">💬 <span>ВКонтакте</span></a>
   </div>
 
@@ -319,7 +318,7 @@
       <form class="modal-form" id="loginForm">
         <div class="form-row">
           <label for="loginName">Логин или e-mail</label>
-          <input type="text" id="loginName" placeholder="admin" required>
+          <input type="text" id="loginName" placeholder="тестер123" required>
         </div>
         <div class="form-row">
           <label for="loginPass">Пароль</label>
@@ -335,7 +334,7 @@
         </div>
         <div class="form-row">
           <label for="regEmail">E-mail</label>
-          <input type="email" id="regEmail" placeholder="you@example.com" required>
+          <input type="email" id="regEmail" placeholder="Введи свой e-mail" required>
         </div>
         <div class="form-row">
           <label for="regPass">Пароль</label>
@@ -353,6 +352,35 @@
 
   <!-- Firebase SDK (общая база для всех посетителей) -->
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <!-- ===== ЛИЧНЫЙ КАБИНЕТ: заметки и свои фото ===== -->
+  <div class="modal-overlay" id="cabModal" hidden>
+    <div class="modal cab-modal">
+      <button class="modal-close" id="cabClose">✕</button>
+      <div class="cab-head">
+        <span class="cab-ava">🙂</span>
+        <div class="cab-head-text">
+          <b id="cabName">—</b>
+          <small>Личный кабинет</small>
+        </div>
+      </div>
+      <div class="cab-tabs">
+        <button class="cab-tab active" data-tab="notes">📝 Заметки</button>
+        <button class="cab-tab" data-tab="photos">🖼 Фото</button>
+      </div>
+      <div class="cab-list" id="cabNotes"></div>
+      <div class="cab-list" id="cabPhotos" hidden></div>
+      <form class="cab-form" id="cabNoteForm">
+        <input type="text" id="cabNoteText" placeholder="Новая заметка…" required>
+        <button type="submit" class="btn btn-green btn-sm">Добавить</button>
+      </form>
+      <form class="cab-form" id="cabPhotoForm" hidden>
+        <input type="file" id="cabPhotoFile" accept="image/*" required>
+        <input type="text" id="cabPhotoCap" placeholder="Подпись к фото">
+        <button type="submit" class="btn btn-green btn-sm">Добавить фото</button>
+      </form>
+    </div>
+  </div>
+
   <script src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script src="js/script.js"></script>
 </body>
