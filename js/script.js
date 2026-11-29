@@ -79,7 +79,6 @@ async function seedFirebase() {
     { title: "ИИ-ЛАБ", price: 2000, age: "13-16 лет", desc: "Нейросети, промпт-инжиниринг, генерация изображений и музыки.", img: "img/srv-ii.jpg" },
     { title: "МЕДИА", price: 3000, age: "8-16 лет", desc: "Медиажурналистика: съёмка, монтаж, репортажи и свой канал студии.", img: "img/srv-media.jpg" },
     { title: "3D-ЛАБ", price: 3000, age: "8-16 лет", desc: "3D-моделирование и печать работ на 3D-принтерах студии.", img: "img/srv-3d.jpg" },
-    { title: "🐍 ПРОГРАММИРОВАНИЕ", price: 2200, age: "10-16 лет", desc: "Современные языки: Python и основы программирования, алгоритмы и свои мини-игры.", img: "" },
   ];
   services.forEach((s, i) => batch.set(colRef("services").doc(), { ...s, created: now - (services.length - i) * 1000 }));
 
@@ -445,7 +444,7 @@ function renderServices() {
     card.style.animationDelay = (i * 0.06) + "s";
     card.innerHTML = `
       <div class="srv-img-wrap">
-        ${s.img ? `<img src="${s.img}" alt="${esc(s.title)}">` : `<div class="srv-poster"></div>`}
+        ${s.img ? `<img src="${s.img}" alt="${esc(s.title)}" class="srv-photo">` : `<div class="srv-poster"></div>`}
         ${s.age && !s.img ? `<span class="srv-age">${esc(s.age)}</span>` : ""}
         ${user?.role === "admin" ? `<button class="srv-delete" data-id="${s.id}" title="Удалить услугу">✕</button>` : ""}
       </div>
@@ -714,6 +713,22 @@ galleryGrid.addEventListener("click", (e) => {
 document.getElementById("lbClose").addEventListener("click", closeLightbox);
 document.getElementById("lbPrev").addEventListener("click", () => lbStep(-1));
 document.getElementById("lbNext").addEventListener("click", () => lbStep(1));
+
+// Любое фото на сайте (карточка услуги, картинка новости) — клик → полный экран
+function openAnyPhoto(src, caption) {
+  lbItems = [{ img: src, caption: caption || "" }];
+  lbIndex = 0;
+  lbShow();
+  lightbox.hidden = false;
+  document.body.style.overflow = "hidden";
+}
+
+document.addEventListener("click", (e) => {
+  if (e.target.closest(".srv-delete")) return;
+  const img = e.target.closest(".srv-img-wrap img, .news-img img");
+  if (!img) return;
+  openAnyPhoto(img.src, img.alt || "");
+});
 
 // Клик по тёмному фону закрывает
 lightbox.addEventListener("click", (e) => {
