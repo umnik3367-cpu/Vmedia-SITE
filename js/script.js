@@ -812,7 +812,7 @@ function esc(s) {
 // Если сайт публикуется на статическом хостинге (HIXO и т.п.), а сервер app.py
 // работает на PythonAnywhere — впиши сюда адрес сервера, например:
 // const API_OVERRIDE = "https://твой-ник.pythonanywhere.com";
-const API_OVERRIDE = "";
+const API_OVERRIDE = "https://ilyatat.pythonanywhere.com";
 
 const API_BASE = API_OVERRIDE || (location.protocol.startsWith("http") ? location.origin : "");
 
