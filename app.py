@@ -19,15 +19,31 @@
 #      (это и есть весь сайт + рабочий ИИ-бот + ВК-лента)
 #
 #  КАК ВЫЛОЖИТЬ В ИНТЕРНЕТ (PythonAnywhere, бесплатно, ~10 минут):
-#    1. Зарегистрируйся на pythonanywhere.com (тариф Beginner).
-#    2. Вкладка «Web» → Add a new web app → выбрать «Flask» →
-#       Python 3.10 → PythonAnywhere создаст файл
-#       /home/ТВОЙ_НИК/mysite/flask_app.py
-#    3. Вкладка «Files» → открой mysite/flask_app.py →
-#       сотри всё содержимое и вставь ВЕСЬ этот файл → Save.
-#    4. Вкладка «Web» → зелёная кнопка Reload.
-#    5. Готово! Твой адрес: https://ТВОЙ_НИК.pythonanywhere.com
-#       Его нужно вписать в js/script.js в константу API_BASE.
+#    1. Зарегистрируйся на pythonanywhere.com (тариф Beginner — бесплатно).
+#    2. Вкладка «Files» → папка mysite → Upload a file → загрузи сюда app.py
+#       (именно рабочий файл с ключами — он на сайте приватный).
+#    3. Вкладка «Consoles» → Bash → в консоли выполни:
+#          pip install --user flask requests
+#       (один раз; увидишь «Successfully installed» — готово)
+#    4. Вкладка «Web» → Add a new web app → Next →
+#       «Manual configuration» (НЕ «Flask»!) → Python 3.10 → Next.
+#    5. На странице Web найди секцию «Code» → ссылка на WSGI файл
+#       (вида /var/www/ТВОЙ_НИК_pythonanywhere_com_wsgi.py) → открой её →
+#       сотри всё содержимое и вставь:
+#
+#          import sys
+#          path = '/home/ТВОЙ_НИК/mysite'
+#          if path not in sys.path:
+#              sys.path.insert(0, path)
+#          from app import app as application
+#
+#       (ТВОЙ_НИК замени на свой логин!) → зелёная кнопка Save ✅
+#    6. Вкладка «Web» → большая зелёная кнопка **Reload**.
+#    7. Готово! Сайт с ботами: https://ТВОЙ_НИК.pythonanywhere.com
+#       Ничего в js/script.js вписывать НЕ нужно — сайт и API
+#       работают с одного адреса автоматически.
+#
+#    Если меняешь app.py позже: вкладка Files → Save → вкладка Web → Reload.
 #  ------------------------------------------------------------
 # ============================================================
 
@@ -44,9 +60,19 @@ app = Flask(__name__)
 
 @app.after_request
 def add_cors(resp):
-    """Разрешаем сайту обращаться к API с любого адреса (в т.ч. с PythonAnywhere)."""
+    """Разрешаем сайту обращаться к API с любого адреса (GitHub Pages и др.)."""
     resp.headers["Access-Control-Allow-Origin"] = "*"
+    resp.headers["Access-Control-Allow-Methods"] = "GET, POST, OPTIONS"
+    resp.headers["Access-Control-Allow-Headers"] = "Content-Type"
+    resp.headers["Access-Control-Max-Age"] = "86400"
     return resp
+
+
+@app.route("/<path:filename>", methods=["OPTIONS"])
+@app.route("/", methods=["OPTIONS"])
+def cors_preflight(filename=None):
+    """Ответ на предварительный CORS-запрос браузера."""
+    return "", 204
 
 # ------------------------- НАСТРОЙКИ -------------------------
 
